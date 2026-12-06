@@ -1,0 +1,15 @@
+{
+  "id": "kristheythem",
+  "name": "KrisTheyThem",
+  "author": [ "Cosmeggo" ],
+  "description": "Their pronouns are they/them!",
+  "prefix": "kris",
+  "main_file": "main.lua",
+  "version": "1.0.0",
+  "priority": 0,
+  "badge_colour": "b5e61d",
+  "badge_text_colour": "fdfdfd",
+  "dependencies": [
+    "Steamodded (>=26.1002.*)"
+  ]
+}
