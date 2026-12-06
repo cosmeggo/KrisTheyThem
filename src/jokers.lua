@@ -3,6 +3,7 @@ SMODS.Joker {
     key = "kris",
     config = { extra = { chips = 2, citations = 74} },
     pos = { x = 0, y = 0 },
+    pronouns = "they_them",
     cost = 5,
     rarity = 1,
     blueprint_compat = true,
