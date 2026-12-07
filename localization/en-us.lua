@@ -19,5 +19,8 @@ return {
         challenge_names = {
             c_kris_pronouns = "Pronouns",
         },
+        dictionary = {
+            k_downgrade_ex = "Downgrade!"
+        }
     }
 }
