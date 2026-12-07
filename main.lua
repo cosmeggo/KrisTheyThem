@@ -1,3 +1,5 @@
+KrisThem = SMODS.current_mod
+
 --ATLASES
 SMODS.Atlas({
     key = "modicon",
@@ -24,6 +26,27 @@ SMODS.Atlas({
     py = 95,
     atlas_table = "ASSET_ATLAS"
 })
+
+local https = require"SMODS.https"
+
+KrisThem.count_citations = function ()
+    local time = os.time()
+    local time_since = time - (KrisThem.config.last_check or 0)
+    if time_since < 60 then --Don't accidentally DDoS the wiki, limit rate to 1 check per minute max
+        return KrisThem.config.citation_count
+    end
+    KrisThem.config.last_check = time
+
+    local url = "https://deltarune.wiki/w/Kris"
+    local code,page = https.request(url)
+
+
+    if tostring(code) == "200" then
+        local _,count = string.gsub(page, '"cite_ref[^"]-pronoun[^"]-%-0"', "%0")
+        KrisThem.config.citation_count = count
+    end
+    return KrisThem.config.citation_count
+end
 
 --loading src files
 assert(SMODS.load_file("src/challenges.lua"))()
